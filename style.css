@@ -1,0 +1,200 @@
+:root,
+[data-bs-theme="light"] {
+  --bs-body-bg: #faf8f3;
+  --bs-body-color: #182e3b;
+  --bs-secondary-color: #455c68;
+  --bs-border-color: #cbd9db;
+  --bs-link-color-rgb: 28, 90, 112;
+  --bs-link-hover-color-rgb: 18, 57, 71;
+  --surface: #eaf1f1;
+  --accent: #356376;
+  --ink: #102b3b;
+  --display-font: Georgia, "Noto Serif CJK JP", "Yu Mincho", serif;
+}
+
+[data-bs-theme="dark"] {
+  --bs-body-bg: #101d27;
+  --bs-body-color: #f4f4ef;
+  --bs-secondary-color: #bbccd3;
+  --bs-border-color: #526975;
+  --bs-link-color-rgb: 162, 215, 229;
+  --bs-link-hover-color-rgb: 210, 241, 247;
+  --surface: #1b2e3a;
+  --accent: #a8d2df;
+}
+
+html { scroll-padding-top: 5.25rem; }
+body { line-height: 1.8; }
+
+.skip-link:focus {
+  z-index: 1030;
+  background: var(--bs-body-bg);
+}
+
+.site-header {
+  background: var(--bs-body-bg);
+  background: color-mix(in srgb, var(--bs-body-bg) 90%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+.wordmark {
+  color: inherit;
+  font: 700 .96rem var(--display-font);
+  letter-spacing: .12em;
+  text-decoration: none;
+}
+
+.nav-link { font-size: .875rem; }
+.nav-link.active {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+
+.reading-progress {
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(var(--reading-progress, 0));
+  transform-origin: left;
+}
+
+.hero {
+  isolation: isolate;
+  min-height: calc(100svh - 4rem);
+  background: var(--ink);
+}
+
+.hero::before,
+.hero::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+}
+
+.hero::before { background: url("images/daytime.jpg") center / cover no-repeat; }
+.hero::after { background: linear-gradient(90deg, #092235bf, #09223548 61%, #09223500), linear-gradient(0deg, #0922358c, transparent 28%); }
+
+.hero-title {
+  font: 400 clamp(3.9rem, 10vw, 9rem) / .88 var(--display-font);
+  letter-spacing: -.06em;
+}
+
+.hero-scroll { text-shadow: 0 1px 6px #061a29; }
+.thanks-hero::before { background-image: url("images/hero.jpg"); }
+
+.section-space { padding-block: clamp(3.75rem, 7vw, 7rem); }
+.section-title { font: 600 clamp(1.8rem, 3.5vw, 3rem) / 1.35 var(--display-font); }
+
+.eyebrow {
+  color: var(--accent);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+
+.surface { background: var(--surface); }
+.contact-card { background: var(--surface); --bs-border-color: #74868d; }
+.intro-photo { height: clamp(14rem, 30vw, 24rem); }
+.feature-photo { aspect-ratio: 3 / 2; }
+.feature-photo[src$="dry.jpg"] { object-position: center 65%; }
+.feature-photo[src$="golden.jpg"] { object-position: center 60%; }
+
+.gallery-section,
+.site-footer {
+  background: var(--ink);
+  color: #fff;
+}
+
+.gallery-section .eyebrow,
+.gallery-count { color: #b6dce7; }
+.gallery-frame { --photo-height: clamp(11rem, 52svh, 34rem); max-width: 65rem; }
+.gallery-photo { height: var(--photo-height); background: #0a202e; }
+.gallery-caption { min-height: 6rem; padding-top: 1rem; }
+.modal-photo { max-height: 65svh; }
+
+.gallery-frame .carousel-control-prev,
+.gallery-frame .carousel-control-next {
+  top: calc(var(--photo-height) / 2 - 1.375rem);
+  bottom: auto;
+  width: 14%;
+  min-height: 2.75rem;
+  opacity: 1;
+}
+
+.gallery-frame .carousel-control-prev-icon,
+.gallery-frame .carousel-control-next-icon,
+.photo-zoom {
+  background-color: #0a202eeb;
+  border-radius: 50%;
+  background-size: 55%;
+}
+
+[data-bs-theme="dark"] .gallery-frame :is(.carousel-control-prev-icon, .carousel-control-next-icon) { filter: none; }
+.photo-zoom { color: #fff; width: 2.5rem; line-height: 2.5rem; }
+
+.gallery-thumbs [data-bs-target] {
+  width: clamp(2.75rem, 9vw, 5.3rem);
+  height: clamp(2.75rem, 6vw, 3.5rem);
+  background: #0a202e;
+  border: 2px solid transparent;
+  border-radius: .45rem;
+  opacity: .75;
+  text-indent: 0;
+  box-sizing: border-box;
+}
+
+.gallery-thumbs img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.gallery-thumbs [aria-current="true"] { opacity: 1; border-color: #c0e5ed; }
+.gallery-frame button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+
+.btn-ink {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #245466;
+  --bs-btn-border-color: #245466;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #163e50;
+  --bs-btn-hover-border-color: #163e50;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #163e50;
+  --bs-btn-focus-shadow-rgb: 104, 165, 185;
+}
+
+.form-control:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.site-footer a { color: #eef5f6; }
+
+@media (max-width: 575.98px) {
+  .hero::after { background: linear-gradient(90deg, #092235bc, #09223552), linear-gradient(0deg, #0922359c, transparent 32%); }
+  .gallery-frame { --photo-height: clamp(11rem, 61vw, 20rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .hero::before { animation: hero-zoom 4.6s ease-out both; }
+  .hero-content > * { animation: enter .6s ease-out both; }
+  .hero-content > :nth-child(2) { animation-delay: .12s; }
+  .hero-content > :nth-child(3) { animation-delay: .24s; }
+  .hero-content > :nth-child(4) { animation-delay: .36s; }
+  .hero-scroll i { display: inline-block; animation: scroll-cue 1.4s ease-in-out 3 alternate; }
+  .reveal { opacity: 0; transform: translateY(var(--reveal-shift, .65rem)); transition: opacity .55s ease, transform .55s ease; transition-delay: var(--reveal-delay, 0ms); }
+  .reveal.is-visible, .reveal:focus-within { opacity: 1; transform: none; }
+  .feature-card, .feature-photo, .btn-ink { transition: transform .35s ease, background-color .2s ease; }
+  .btn-ink:hover { transform: translateY(-2px); }
+
+  @keyframes hero-zoom { to { transform: scale(1.045); } }
+  @keyframes enter { from { opacity: 0; transform: translateY(.65rem); } }
+  @keyframes scroll-cue { to { transform: translateY(.4rem); } }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .feature-card:hover { transform: translateY(-4px); }
+  .feature-card:hover .feature-photo { transform: scale(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
